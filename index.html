@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#17132d" />
+    <title>Uniswap™ | Swaps, Liquidity, UNI and DeFi Guide</title>
+    <meta
+      name="description"
+      content="Explore Uniswap: how decentralized token swaps work, liquidity pools, Uniswap v2, v3 and v4, UNI governance, cross-chain trading and security."
+    />
+    <meta
+      name="keywords"
+      content="Uniswap, Uniswap exchange, UNI token, DeFi, decentralized exchange, liquidity pools, automated market maker, Uniswap v4, crypto swaps"
+    />
+    <!-- Replace this canonical URL with the domain where you publish this independent guide. -->
+    <link rel="canonical" href="https://uniswdp.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Uniswap Explained | A Guide to Decentralized Trading"
+    />
+    <meta
+      property="og:description"
+      content="Learn about Uniswap swaps, liquidity pools, protocol versions, UNI governance and DeFi risks."
+    />
+    <meta property="og:url" content="https://uniswdp.github.io/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      :root {
+        --bg: #17132d;
+        --bg2: #211b3d;
+        --card: #29234a;
+        --ink: #fffaff;
+        --muted: #c5bfdc;
+        --pink: #ff8bd1;
+        --purple: #a78bfa;
+        --violet: #7655e8;
+        --line: rgba(255, 255, 255, 0.13);
+        --mint: #9cebd8;
+        --shadow: 0 22px 60px rgba(5, 3, 20, 0.28);
+        --max: 1160px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        line-height: 1.75;
+        background:
+          radial-gradient(
+            ellipse at 12% 4%,
+            rgba(167, 139, 250, 0.25),
+            transparent 35%
+          ),
+          radial-gradient(
+            ellipse at 92% 20%,
+            rgba(255, 139, 209, 0.13),
+            transparent 30%
+          ),
+          var(--bg);
+      }
+      a {
+        color: var(--pink);
+        text-decoration: none;
+      }
+      a:hover {
+        color: #fff;
+        text-decoration: underline;
+      }
+      .wrap {
+        width: min(var(--max), calc(100% - 40px));
+        margin: auto;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(23, 19, 45, 0.88);
+        backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        color: white;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+      }
+      .logo {
+        width: 39px;
+        height: 39px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(145deg, #ff9ad8, #a78bfa 70%);
+        color: #2a1747;
+        font-size: 22px;
+        font-weight: 950;
+        box-shadow: 0 0 28px rgba(255, 139, 209, 0.28);
+      }
+      nav {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+      }
+      nav a {
+        color: #d7d0eb;
+      }
+      .hero {
+        padding: 100px 0 78px;
+        position: relative;
+        overflow: hidden;
+      }
+      .kicker {
+        color: var(--pink);
+        font-size: 0.76rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        font-weight: 850;
+      }
+      h1 {
+        font-size: clamp(2.8rem, 6.5vw, 5.6rem);
+        line-height: 1.02;
+        letter-spacing: -0.06em;
+        margin: 18px 0 25px;
+        max-width: 900px;
+      }
+      .shine {
+        background: linear-gradient(100deg, #fff 5%, #ff9bd6 45%, #b7a1ff 85%);
+        color: transparent;
+        background-clip: text;
+        -webkit-background-clip: text;
+      }
+      .lead {
+        max-width: 790px;
+        font-size: 1.2rem;
+        color: #d1cbe5;
+      }
+      .buttons {
+        display: flex;
+        gap: 13px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+      .btn {
+        display: inline-block;
+        border-radius: 14px;
+        padding: 13px 20px;
+        font-weight: 800;
+        background: linear-gradient(110deg, #ff8bd1, #a78bfa);
+        color: #26183f;
+        box-shadow: 0 12px 30px rgba(167, 139, 250, 0.22);
+      }
+      .btn.alt {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: white;
+        box-shadow: none;
+      }
+      .disclaimer {
+        margin-top: 28px;
+        padding: 17px 20px;
+        border: 1px solid rgba(255, 193, 120, 0.34);
+        background: rgba(255, 193, 120, 0.08);
+        border-radius: 16px;
+        color: #f5dcbf;
+        max-width: 920px;
+      }
+      .section {
+        padding: 68px 0;
+        border-top: 1px solid var(--line);
+      }
+      .section h2 {
+        font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+        line-height: 1.15;
+        letter-spacing: -0.04em;
+        margin: 12px 0 18px;
+      }
+      .section h3 {
+        font-size: 1.2rem;
+        color: #fff;
+        margin: 28px 0 8px;
+      }
+      p {
+        color: var(--muted);
+        margin: 0 0 16px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin: 27px 0;
+      }
+      .card {
+        padding: 24px;
+        border-radius: 20px;
+        background: linear-gradient(
+          155deg,
+          rgba(55, 45, 91, 0.96),
+          rgba(35, 29, 65, 0.96)
+        );
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+      .card h3 {
+        margin: 0 0 9px;
+      }
+      .card p {
+        margin: 0;
+        font-size: 0.96rem;
+      }
+      .symbol {
+        font-size: 1.6rem;
+        margin-bottom: 13px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 28px;
+        align-items: start;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .stat {
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        padding: 17px;
+      }
+      .stat b {
+        display: block;
+        color: #fff;
+      }
+      .stat span {
+        font-size: 0.83rem;
+        color: #bdb5d8;
+      }
+      .note {
+        padding: 19px 22px;
+        border-left: 3px solid var(--pink);
+        border-radius: 0 15px 15px 0;
+        background: rgba(255, 139, 209, 0.075);
+        margin: 24px 0;
+      }
+      .steps {
+        display: grid;
+        gap: 14px;
+        margin: 25px 0;
+      }
+      .step {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 15px;
+        padding: 18px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid var(--line);
+        border-radius: 15px;
+      }
+      .step:before {
+        counter-increment: step;
+        content: counter(step, decimal-leading-zero);
+        font-weight: 900;
+        color: var(--pink);
+        font-size: 1.1rem;
+      }
+      .steps {
+        counter-reset: step;
+      }
+      .step h3 {
+        margin: 0 0 5px;
+      }
+      .step p {
+        margin: 0;
+      }
+      details {
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 800;
+        color: #fff;
+      }
+      details p {
+        margin: 12px 0 0;
+      }
+      .sources li {
+        margin: 10px 0;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 40px 0 55px;
+        color: #bdb5d8;
+        font-size: 0.9rem;
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .tiny {
+        font-size: 0.83rem;
+        color: #a49cbe;
+      }
+      @media (max-width: 820px) {
+        nav {
+          display: none;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .two {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-top: 68px;
+        }
+      }
+      @media (max-width: 480px) {
+        .wrap {
+          width: calc(100% - 28px);
+        }
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .section {
+          padding: 50px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top"
+          ><span class="logo">🦄</span
+          ><span>UNISWAP <span style="color: var(--pink)">GUIDE</span></span></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#about">About</a><a href="#how">How it works</a
+          ><a href="#versions">Versions</a><a href="#liquidity">Liquidity</a
+          ><a href="#uni">UNI</a><a href="#security">Security</a
+          ><a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="wrap">
+          <div class="kicker">
+            Decentralized exchange · Ethereum and multichain DeFi
+          </div>
+          <h1>
+            <span class="shine">Uniswap</span><br />Explore the world of onchain
+            trading.
+          </h1>
+          <p class="lead">
+            Uniswap is a collection of decentralized trading protocols and a
+            suite of apps that help people explore tokens, swap digital assets
+            and provide liquidity. This independent guide explains the
+            technology behind the experience, the evolution from v2 to v4, the
+            UNI governance token and the practical risks of interacting with
+            smart contracts.
+          </p>
+          <div class="buttons">
+            <a
+              class="btn"
+              href="https://app.uniswap.org/"
+              target="_blank"
+              rel="noopener"
+              >Visit Uniswap App ↗</a
+            ><a class="btn alt" href="#how">Understand how it works</a>
+          </div>
+          <div class="disclaimer">
+            <strong>Important:</strong> This is an independent educational
+            website, not the official Uniswap app or an investment
+            recommendation. Digital-asset trading and liquidity provision can
+            result in substantial losses. Always verify domains, token
+            contracts, networks and transaction details.
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="wrap two">
+          <div>
+            <div class="kicker">01 · Introduction</div>
+            <h2>What is Uniswap?</h2>
+            <p>
+              Uniswap is a decentralized exchange protocol designed to let
+              people trade digital assets directly through blockchain-based
+              smart contracts. Instead of matching buyers and sellers through a
+              traditional centralized order book, its automated market maker
+              model uses liquidity pools. A pool holds token assets, and traders
+              exchange one asset for another according to rules encoded in the
+              relevant contracts.
+            </p>
+            <p>
+              The Uniswap ecosystem includes the onchain protocol, developer
+              infrastructure and user-facing products. The protocol is the set
+              of smart contracts that execute swaps and manage liquidity. The
+              Uniswap web app is an interface that helps people discover tokens,
+              connect wallets and interact with supported trading routes.
+              Uniswap Labs develops products and infrastructure around this
+              ecosystem, but the app, the Labs organization and the
+              decentralized protocol are not interchangeable terms.
+            </p>
+            <p>
+              The official app is available at
+              <a href="https://app.uniswap.org/" target="_blank" rel="noopener"
+                >app.uniswap.org</a
+              >. The interface has evolved beyond a simple swap box: official
+              product information describes token discovery, trading across
+              supported networks, portfolio tracking and liquidity-related
+              experiences. Product features and network support can change, so
+              users should consult the live app and official help resources for
+              current availability.
+            </p>
+            <p>
+              Uniswap is important in DeFi because it made permissionless token
+              exchange and liquidity provision accessible through open smart
+              contracts. Developers can build applications on top of its pools,
+              traders can swap supported assets and liquidity providers can make
+              assets available to markets. This openness creates useful
+              composability, but it also means users must evaluate tokens, pools
+              and contracts rather than assuming every listed asset is
+              trustworthy.
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <b>Core model</b><span>Automated market maker (AMM)</span>
+            </div>
+            <div class="stat">
+              <b>Primary activity</b><span>Onchain token swaps</span>
+            </div>
+            <div class="stat">
+              <b>Liquidity</b><span>Community-funded pools</span>
+            </div>
+            <div class="stat"><b>Governance token</b><span>UNI</span></div>
+            <div class="stat">
+              <b>Protocol generations</b><span>v2, v3 and v4</span>
+            </div>
+            <div class="stat">
+              <b>Access model</b><span>Self-custody and smart contracts</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="wrap">
+          <div class="kicker">02 · The basics</div>
+          <h2>How does Uniswap work?</h2>
+          <p>
+            At the heart of Uniswap is an automated market maker, or AMM. An AMM
+            is a smart-contract system that quotes trades based on the state of
+            a liquidity pool and a mathematical pricing rule. In a traditional
+            exchange, an order book records bids and asks submitted by traders.
+            In an AMM, liquidity providers deposit assets into a pool and swaps
+            trade against that pool. The pool's balances and pricing formula
+            determine how much of the output asset a trader receives.
+          </p>
+          <p>
+            A simple two-token pool might contain Token A and Token B. A trader
+            supplies one token and receives the other, while the pool's balances
+            change. The price implied by the pool changes as trades alter those
+            balances. Larger trades relative to available liquidity generally
+            move the price more, which is why pool depth matters. The quoted
+            price is not a promise: the final execution can be affected by price
+            movement, network conditions, routing and the slippage tolerance
+            selected by the user.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <div class="symbol">⇄</div>
+              <h3>Swap</h3>
+              <p>
+                A trader chooses an input token and an output token. The
+                interface finds a supported route and prepares a transaction for
+                the wallet to review and sign.
+              </p>
+            </article>
+            <article class="card">
+              <div class="symbol">◈</div>
+              <h3>Pool</h3>
+              <p>
+                A pool is a smart-contract market containing liquidity for a
+                token pair. Its pricing logic and available liquidity shape the
+                terms of a swap.
+              </p>
+            </article>
+            <article class="card">
+              <div class="symbol">✦</div>
+              <h3>Liquidity provider</h3>
+              <p>
+                A liquidity provider supplies assets to a pool and may receive a
+                share of eligible swap fees, depending on pool design and
+                position conditions.
+              </p>
+            </article>
+          </div>
+          <h3>What happens during a token swap?</h3>
+          <p>
+            When a user enters a trade in the app, the interface can search for
+            routes through one or more pools. A route may involve a direct pool
+            or several intermediate tokens. The app displays an estimated
+            output, price impact and other transaction information where
+            available. The user then reviews the transaction in a wallet. After
+            signing, the transaction is submitted to the selected blockchain,
+            where smart contracts execute the swap if the transaction succeeds
+            and its conditions are satisfied.
+          </p>
+          <p>
+            There can be a difference between the estimated output and the final
+            result. The market may move before the transaction is included, the
+            pool may have limited depth, or network fees may change. Slippage
+            settings define how much price movement a user is willing to
+            tolerate before the transaction reverts. Setting an excessively wide
+            tolerance can expose a trade to unfavorable execution; setting it
+            too narrowly can cause otherwise reasonable transactions to fail.
+          </p>
+          <div class="note">
+            <strong>Remember:</strong> A decentralized exchange does not remove
+            market risk. It changes how trading is executed and who controls the
+            infrastructure. Token volatility, liquidity, contract behavior,
+            network fees and transaction ordering still matter.
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="versions">
+        <div class="wrap">
+          <div class="kicker">03 · Protocol evolution</div>
+          <h2>Uniswap v2, v3 and v4</h2>
+          <p>
+            Uniswap has evolved through several protocol generations. Each
+            version reflects a different set of trade-offs involving pool
+            design, capital efficiency, developer flexibility and transaction
+            costs. The versions coexist across the ecosystem; a newer version
+            does not automatically mean every older pool or integration has
+            disappeared. The appropriate version depends on the use case,
+            network, liquidity and application integration.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <div class="symbol">Ⅱ</div>
+              <h3>Uniswap v2</h3>
+              <p>
+                V2 popularized the constant-product pool model and a relatively
+                straightforward approach to liquidity. It remains useful for
+                understanding AMM fundamentals and legacy integrations.
+              </p>
+            </article>
+            <article class="card">
+              <div class="symbol">Ⅲ</div>
+              <h3>Uniswap v3</h3>
+              <p>
+                V3 introduced concentrated liquidity. Providers can choose price
+                ranges for their liquidity, potentially making capital more
+                efficient while requiring more active position management.
+              </p>
+            </article>
+            <article class="card">
+              <div class="symbol">Ⅳ</div>
+              <h3>Uniswap v4</h3>
+              <p>
+                V4 adds hooks and a singleton architecture, with flash
+                accounting designed to reduce unnecessary transfers and enable
+                more flexible pool customization.
+              </p>
+            </article>
+          </div>
+          <h3>Why v3 concentrated liquidity was a major change</h3>
+          <p>
+            In a full-range pool, liquidity is spread across a broad price
+            interval. In v3, a provider can allocate liquidity to a selected
+            range where they expect trading activity to occur. If the market
+            price remains inside that range, the position can provide liquidity
+            more efficiently than a comparable full-range allocation. The
+            trade-off is that the position can become inactive when price moves
+            outside the chosen bounds.
+          </p>
+          <p>
+            Concentrated liquidity gives providers more control, but it also
+            adds decisions. Providers must consider the range, volatility, pool
+            fee tier, token correlation and the possibility that their position
+            becomes one-sided. Fees are not guaranteed, and a position can
+            underperform a simple holding strategy after accounting for price
+            movement and other costs. Uniswap's developer documentation explains
+            that v3-style positions can stop earning fees when the market price
+            leaves the selected range.
+          </p>
+          <h3>What is new about v4?</h3>
+          <p>
+            Uniswap v4 introduces hooks: optional external smart contracts that
+            can run at defined points in a pool's lifecycle, such as
+            initialization, swaps and liquidity changes. Hooks make it possible
+            to experiment with features such as dynamic fee strategies, custom
+            accounting, oracle integrations and specialized pool behavior. They
+            are a developer extension mechanism, not a guarantee that every hook
+            or pool is safe.
+          </p>
+          <p>
+            V4 also uses a singleton architecture in which pools are managed
+            through a shared PoolManager contract. Flash accounting tracks
+            balances within a transaction and settles net amounts at the end,
+            which can reduce token transfers for complex operations. These
+            design choices can improve efficiency and flexibility, but the added
+            customization makes it important to understand the specific pool and
+            hook configuration being used.
+          </p>
+          <p>
+            Official developer documentation identifies v4 as the current
+            recommended version for new integrations, while v3 remains relevant
+            for existing concentrated-liquidity use cases and v2 for legacy
+            constant-product workflows. Developers should consult the latest
+            deployment references and audits rather than copying contract
+            addresses from old tutorials.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="liquidity">
+        <div class="wrap">
+          <div class="kicker">04 · Providing liquidity</div>
+          <h2>Liquidity pools and earning swap fees</h2>
+          <p>
+            Liquidity provision is the process of depositing tokens into a pool
+            so traders can exchange assets against that pool. In return, a
+            provider may earn a portion of swap fees generated by activity in
+            the pool. The details depend on the protocol version and pool
+            configuration. Providing liquidity is not equivalent to earning a
+            fixed interest rate: fee income varies with trading volume,
+            liquidity competition, fee settings and the amount of time a
+            position is active.
+          </p>
+          <p>
+            In v2, liquidity is generally distributed across the full price
+            curve, and providers receive fungible pool tokens representing their
+            proportional share. In v3 and v4, providers choose price ranges and
+            hold positions with individualized liquidity profiles. That
+            flexibility can improve capital efficiency, but it means providers
+            need to understand price ranges, ticks and the behavior of positions
+            as market prices move.
+          </p>
+          <h3>Understanding impermanent loss</h3>
+          <p>
+            Impermanent loss is the difference between the value of assets held
+            in a liquidity position and the value those same assets might have
+            had if they had simply been held outside the pool. It can arise
+            because the AMM rebalances the relative quantities of the deposited
+            tokens as their market price changes. The term can be misleading:
+            the difference can become a realized loss when liquidity is
+            withdrawn, and trading fees may or may not offset it.
+          </p>
+          <p>
+            Concentrated liquidity adds another layer. If the market moves
+            outside a selected range, a position may consist almost entirely of
+            one asset and stop earning swap fees until price returns to the
+            range. Active management can involve adjusting ranges, which may
+            create additional transaction costs and tax considerations.
+            Providers should evaluate pool depth, token risk, volatility, fee
+            income and the costs of managing a position.
+          </p>
+          <div class="note">
+            Liquidity provision can lose value. Fee income is variable, and
+            historical returns are not reliable forecasts. Understand the pool
+            mechanics before depositing tokens.
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="uni">
+        <div class="wrap two">
+          <div>
+            <div class="kicker">05 · Governance</div>
+            <h2>What is the UNI token?</h2>
+            <p>
+              UNI is the governance token associated with the Uniswap ecosystem.
+              Governance is a way for token holders and delegates to participate
+              in decisions about the protocol and its surrounding organization.
+              Depending on the governance framework and proposal, discussions
+              can address protocol parameters, treasury-related matters, grants,
+              ecosystem priorities and other subjects within the scope of the
+              relevant governance process.
+            </p>
+            <p>
+              Holding UNI should not be confused with holding equity in a
+              conventional company or receiving a guaranteed share of protocol
+              revenue. Governance rights and their practical effect are defined
+              by the applicable rules, contracts and processes. Token holders
+              may delegate voting power, participate directly or choose not to
+              vote. As with other token-based governance systems, voter
+              participation and the distribution of voting power can affect
+              outcomes.
+            </p>
+            <p>
+              Anyone researching UNI should distinguish the token's market price
+              from its governance utility. A governance token can be volatile,
+              and a token's existence does not guarantee that every holder will
+              influence a proposal or receive economic benefits. For current
+              information about governance, use official Uniswap governance
+              resources and review the text, implementation details and
+              discussion history of individual proposals.
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>Token</b><span>UNI</span></div>
+            <div class="stat">
+              <b>Primary role</b><span>Governance participation</span>
+            </div>
+            <div class="stat">
+              <b>Research focus</b><span>Proposals and delegation</span>
+            </div>
+            <div class="stat">
+              <b>Not a guarantee</b><span>No assured yield or price</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="multichain">
+        <div class="wrap">
+          <div class="kicker">06 · Networks and the app</div>
+          <h2>Using Uniswap across supported networks</h2>
+          <p>
+            DeFi activity takes place on multiple blockchains and layer-two
+            networks. A token with the same name can exist on more than one
+            network, but its contract address and liquidity may differ. A wallet
+            balance on one network is not automatically available on another.
+            Cross-chain functionality can involve bridging or specialized
+            routing infrastructure, each with its own contracts, trust
+            assumptions and potential failure modes.
+          </p>
+          <p>
+            The Uniswap app provides a user interface for supported networks and
+            routes. Product capabilities evolve over time. Official Uniswap
+            product updates have described cross-chain swaps and portfolio
+            features designed to make it easier to view assets and move between
+            supported networks. Availability can depend on network support,
+            token eligibility, routing, liquidity and app version. Check the
+            live interface for the exact options presented for a specific
+            transaction.
+          </p>
+          <p>
+            Before confirming a transaction, verify the network selected in the
+            app and wallet, the token contract, the destination address and the
+            estimated fees. Be cautious when a token search returns multiple
+            similarly named assets. Scammers can create tokens with names and
+            symbols that imitate well-known projects. A familiar ticker is not
+            proof of authenticity.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="security">
+        <div class="wrap">
+          <div class="kicker">07 · Security and risk</div>
+          <h2>Security practices for decentralized trading</h2>
+          <p>
+            Self-custody gives users control over their assets, but it also
+            places responsibility for wallet security and transaction approval
+            on the user. Blockchain transactions are generally difficult or
+            impossible to reverse once confirmed. A support team cannot simply
+            cancel a completed onchain transfer or restore a lost recovery
+            phrase. Uniswap's wallet security guidance emphasizes protecting
+            recovery phrases, checking transaction details and staying alert to
+            scams.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <h3>Domain verification</h3>
+              <p>
+                Type the official app address directly or use a trusted
+                bookmark. Watch for misspellings, fake support pages and
+                sponsored links that imitate familiar branding.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Wallet permissions</h3>
+              <p>
+                Read approval requests and understand which token and spender
+                are involved. Revisit old allowances and revoke permissions you
+                no longer need using trusted tools.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Token verification</h3>
+              <p>
+                Check the exact contract address and blockchain network. Names,
+                symbols, icons and social posts can be copied by unrelated or
+                malicious tokens.
+              </p>
+            </article>
+          </div>
+          <h3>A careful transaction checklist</h3>
+          <div class="steps">
+            <div class="step">
+              <div>
+                <h3>Open the official interface</h3>
+                <p>
+                  Navigate to
+                  <a
+                    href="https://app.uniswap.org/"
+                    target="_blank"
+                    rel="noopener"
+                    >app.uniswap.org</a
+                  >
+                  directly. Avoid links sent by strangers or unsolicited support
+                  accounts.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Confirm network and assets</h3>
+                <p>
+                  Check the chain, token contract, symbol and decimals where
+                  relevant. Do not assume lookalike tokens are official assets.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Review the trade estimate</h3>
+                <p>
+                  Inspect output amount, price impact, route, fees and slippage
+                  tolerance. Consider whether the trade size is appropriate for
+                  the available liquidity.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Read the wallet prompt</h3>
+                <p>
+                  Confirm the transaction or approval matches the action you
+                  intended. Never share a recovery phrase or private key with
+                  anyone.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div>
+                <h3>Keep records and monitor activity</h3>
+                <p>
+                  Save transaction hashes and use a reputable block explorer to
+                  verify confirmed transactions. Review wallet activity and
+                  token allowances periodically.
+                </p>
+              </div>
+            </div>
+          </div>
+          <p>
+            Smart contracts can contain vulnerabilities. Audits and open-source
+            code reviews are useful risk-reduction measures, not guarantees. A
+            pool may use a hook or external contract with additional behavior.
+            Liquidity can disappear, token issuers can change their contracts,
+            and market prices can move sharply. Never invest money you cannot
+            afford to lose, and seek independent professional advice where
+            appropriate.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="wrap">
+          <div class="kicker">08 · Frequently asked questions</div>
+          <h2>Uniswap FAQs</h2>
+          <details>
+            <summary>Is Uniswap a centralized exchange?</summary>
+            <p>
+              Uniswap's core exchange functionality is provided by decentralized
+              smart contracts rather than a conventional centralized order book
+              operator. The Uniswap app is a user interface that helps people
+              interact with supported protocols and routes. The app and the
+              onchain protocol are related but distinct.
+            </p>
+          </details>
+          <details>
+            <summary>How does Uniswap make prices?</summary>
+            <p>
+              Uniswap pools use automated market maker logic. The pool's token
+              balances and pricing rules determine the exchange rate, and trades
+              change those balances. The quoted price can move with trade size,
+              liquidity and market activity.
+            </p>
+          </details>
+          <details>
+            <summary>What is the difference between v2, v3 and v4?</summary>
+            <p>
+              V2 uses a full-range constant-product model. V3 introduced
+              concentrated liquidity, allowing providers to select price ranges.
+              V4 builds on concentrated liquidity with optional hooks, a
+              singleton PoolManager architecture and flash accounting.
+            </p>
+          </details>
+          <details>
+            <summary>Can anyone create a Uniswap pool?</summary>
+            <p>
+              Uniswap protocols are permissionless by design, allowing pools to
+              be created without a centralized listing committee. Permissionless
+              access also means that anyone may create a pool for a misleading
+              or risky token. Pool existence is not an endorsement.
+            </p>
+          </details>
+          <details>
+            <summary>What is UNI used for?</summary>
+            <p>
+              UNI is the governance token associated with Uniswap. Governance
+              participation can include voting directly or delegating voting
+              power, subject to the applicable governance process. UNI does not
+              represent a guaranteed return or conventional company share.
+            </p>
+          </details>
+          <details>
+            <summary>Do liquidity providers always earn a profit?</summary>
+            <p>
+              No. Providers may receive swap fees, but income is variable and
+              can be outweighed by impermanent loss, price movement, inactive
+              concentrated positions, gas costs or other risks.
+            </p>
+          </details>
+          <details>
+            <summary>Is Uniswap safe?</summary>
+            <p>
+              No smart-contract or trading system is risk-free. Users should
+              verify official domains, inspect transactions, protect wallet
+              recovery phrases, review approvals and understand the risks of
+              tokens, pools, hooks and networks before interacting.
+            </p>
+          </details>
+          <details>
+            <summary>Where is the official Uniswap app?</summary>
+            <p>
+              The official web app is at
+              <a href="https://app.uniswap.org/" target="_blank" rel="noopener"
+                >app.uniswap.org</a
+              >. Official protocol and developer documentation is available at
+              <a
+                href="https://developers.uniswap.org/"
+                target="_blank"
+                rel="noopener"
+                >developers.uniswap.org</a
+              >.
+            </p>
+          </details>
+          <details>
+            <summary>Does this guide provide investment advice?</summary>
+            <p>
+              No. It is an educational overview of the technology and ecosystem.
+              It does not recommend buying UNI, swapping a particular token or
+              providing liquidity.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="sources">
+        <div class="wrap">
+          <div class="kicker">09 · Research and references</div>
+          <h2>Official documentation and further reading</h2>
+          <p>
+            This guide uses official Uniswap product information and developer
+            documentation as primary references, with independent educational
+            explanations where useful. Product interfaces and protocol
+            deployments change. Always check the live official sources for
+            current features, supported networks, contracts and user guidance.
+          </p>
+          <ul class="sources">
+            <li>
+              <a href="https://app.uniswap.org/" target="_blank" rel="noopener"
+                >Uniswap Web App</a
+              >
+              — the official user-facing interface for exploring tokens and
+              supported trading experiences.
+            </li>
+            <li>
+              <a
+                href="https://developers.uniswap.org/docs/protocols/overview"
+                target="_blank"
+                rel="noopener"
+                >Uniswap Developers: Protocols Overview</a
+              >
+              — an overview of AMM versions and supporting infrastructure.
+            </li>
+            <li>
+              <a
+                href="https://developers.uniswap.org/docs/get-started/concepts/how-uniswap-works"
+                target="_blank"
+                rel="noopener"
+                >How Uniswap Works</a
+              >
+              — the fundamentals of automated market makers and liquidity pools.
+            </li>
+            <li>
+              <a
+                href="https://developers.uniswap.org/docs/get-started/concepts/liquidity-providers/concentrated-liquidity"
+                target="_blank"
+                rel="noopener"
+                >Concentrated Liquidity</a
+              >
+              — price ranges, active liquidity and ticks in v3 and v4.
+            </li>
+            <li>
+              <a
+                href="https://developers.uniswap.org/docs/get-started/concepts/hooks"
+                target="_blank"
+                rel="noopener"
+                >Understanding Uniswap v4 Hooks</a
+              >
+              — how hooks customize pool behavior.
+            </li>
+            <li>
+              <a
+                href="https://support.uniswap.org/hc/en-us/articles/16747656529933-What-is-Uniswap-v4"
+                target="_blank"
+                rel="noopener"
+                >Uniswap Labs Support: What is Uniswap v4?</a
+              >
+              — product-level explanation of v4 features.
+            </li>
+            <li>
+              <a
+                href="https://support.uniswap.org/hc/en-us/articles/28278904584077-Uniswap-Wallet-Security-Measures"
+                target="_blank"
+                rel="noopener"
+                >Uniswap Wallet Security Measures</a
+              >
+              — guidance about recovery phrases, transactions and scams.
+            </li>
+            <li>
+              <a
+                href="https://blog.uniswap.org/in-app-wallet-and-more-UX-improvements"
+                target="_blank"
+                rel="noopener"
+                >Uniswap product update: in-app wallet and cross-chain
+                features</a
+              >
+              — an example of app capabilities evolving over time.
+            </li>
+          </ul>
+          <p class="tiny">
+            Editorial note: This is an independent educational resource and is
+            not affiliated with or endorsed by Uniswap Labs or the Uniswap
+            community. Information is subject to change. Last editorial review:
+            December 2026. No live token prices, yields or trading
+            recommendations are presented.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <strong>UNISWAP GUIDE</strong><br /><span class="tiny"
+            >Independent educational resource · Not investment advice</span
+          >
+        </div>
+        <div>
+          <a href="#top">Back to top ↑</a> ·
+          <a href="https://app.uniswap.org/" target="_blank" rel="noopener"
+            >Official Uniswap App</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
